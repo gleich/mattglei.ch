@@ -136,9 +136,7 @@ to its data, so a successful refresh that finds no changes leaves that timestamp
    - I find Go easier to build APIs with. Rust's [Rocket](https://rocket.rs) framework helps, but
      I prefer the simplicity of Go's standard library for this project.
    - v1 used Amazon S3 to store images from Mapbox. I replaced it with a
-     [MinIO](https://min.io) instance on my CapRover server to avoid a separate storage bill.
-     At the time, MinIO's Go client was stable while its Rust client wasn't, which was another
-     reason to switch to Go.
+     [RustFS](https://rustfs.com/) instance on my CapRover server to avoid a separate storage bill.
 
 4. Why mix webhooks and polling?
 
