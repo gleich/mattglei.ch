@@ -65,9 +65,9 @@
 						<path class="satellite-wave satellite-wave-2" d="M5 7A12 12 0 0 1 17 19" />
 						<path class="satellite-wave satellite-wave-3" d="M5 3A16 16 0 0 1 21 19" />
 					</svg>
-					Cached by&nbsp;<a href="/writing/lcp" class="lcp-link">lcp</a>&nbsp;[<Since
+					Cached by&nbsp;<a href="/writing/lcp" class="lcp-link">lcp</a>&nbsp;<Since
 						time={liveData.updated}
-					/>]
+					/>
 				{:else}
 					<span class="loading"> loading </span>
 				{/if}
