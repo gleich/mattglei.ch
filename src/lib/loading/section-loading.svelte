@@ -6,7 +6,7 @@
 
 <div class="container" style:--expected-height={`${height}px`}>
 	<div class="logo">
-		<Logo />
+		<Logo animateIn={false} />
 	</div>
 	<p class="loading">loading {name}</p>
 </div>
