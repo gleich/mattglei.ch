@@ -8,7 +8,7 @@
 <Section name="Experience">
 	<p>
 		Here are some of my professional software experiences, working with startups like <a
-			href="https://stainless.com"
+			href="https://www.anthropic.com/news/anthropic-acquires-stainless"
 			target="_blank">Stainless</a
 		>
 		as well as large-mature fintech companies like
@@ -41,7 +41,7 @@
 			company="Stainless"
 			startDate={dayjs(new Date(2022, 5))}
 			endDate={dayjs(new Date(2022, 11))}
-			url="https://stainless.com"
+			url="https://www.anthropic.com/news/anthropic-acquires-stainless"
 			description="Built a REST API with Node.js and Express to give customers programmatic access to the platform. Automated SDK generation and delivery from OpenAPI changes and owned GitHub Actions workflows for testing, builds, and deployments."
 		/>
 		<Experience
