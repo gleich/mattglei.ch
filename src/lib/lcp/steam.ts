@@ -5,7 +5,8 @@ export interface Game {
 	icon_url: string;
 	header_url: string;
 	header_blur_hash: string;
-	library_url: string | undefined;
-	playtime_forever: number;
-	achievement_progress: number | undefined;
+}
+
+export function libraryCoverURL(game: Game): string {
+	return `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.app_id}/library_600x900.jpg`;
 }

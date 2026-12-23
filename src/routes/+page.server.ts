@@ -13,5 +13,5 @@ export const load = (({ fetch }) => ({
 	workouts: first(loadFromLCP<Workout[]>(Cache.Workouts, fetch), 2),
 	music: loadFromLCP<CacheData>(Cache.AppleMusic, fetch),
 	projects: loadFromLCP<Repository[]>(Cache.GitHub, fetch),
-	games: first(loadFromLCP<Game[]>(Cache.Steam, fetch), 6)
+	games: first(loadFromLCP<Game[]>(Cache.Steam, fetch), 10)
 })) satisfies PageServerLoad;
