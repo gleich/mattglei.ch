@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=2592000
 /experiences/*
   Cache-Control: public, max-age=2592000
+/languages/*
+  Cache-Control: public, max-age=2592000

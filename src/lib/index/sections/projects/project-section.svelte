@@ -1,5 +1,6 @@
 <script lang="ts">
 	import GithubIcon from '$lib/icons/github-icon.svelte';
+	import LanguageIcon from '$lib/icons/language-icon.svelte';
 	import LiveSection from '$lib/index/live-section.svelte';
 	import type { Repository } from '$lib/lcp/github';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
@@ -89,9 +90,12 @@
 								</div>
 								<p>{project.owner}/{project.name}</p>
 							</div>
-							<p class="language" style:--language-color={project.language_color}>
-								{project.language}
-							</p>
+							{#if project.language}
+								<p class="language" style:--language-color={project.language_color}>
+									<LanguageIcon language={project.language} />
+									{project.language}
+								</p>
+							{/if}
 						</div>
 						<p class="description">{project.description}</p>
 						<p class="updated">Updated <Since time={project.updated_at} /></p>
@@ -127,6 +131,7 @@
 		display: flex;
 		width: 100%;
 		justify-content: space-between;
+		gap: 8px;
 	}
 
 	.name {
