@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/base64"
 	"fmt"
+	"image"
 	_ "image/jpeg"
 	"image/png"
 	"os"
@@ -13,11 +14,19 @@ import (
 
 	"github.com/atotto/clipboard"
 	"github.com/buckket/go-blurhash"
+	"github.com/kolesa-team/go-webp/encoder"
 	"github.com/kolesa-team/go-webp/webp"
 	"go.mattglei.ch/timber"
+	"golang.org/x/image/draw"
 )
 
-const PHOTOS_FOLDER = "../../static/photos"
+const (
+	PHOTOS_FOLDER = "../../static/photos"
+
+	// larger photos take browsers so long to decode that they show up blank while scrolling
+	MAX_SIZE = 2400
+	QUALITY  = 80
+)
 
 var files = []string{
 	"ritracing.webp",
@@ -61,22 +70,31 @@ func main() {
 
 	photos := []photo{}
 	for _, file := range files {
-		reader, err := os.Open(filepath.Join(PHOTOS_FOLDER, file))
+		path := filepath.Join(PHOTOS_FOLDER, file)
+		reader, err := os.Open(path)
 		if err != nil {
 			timber.Fatal(err, "failed to read image:", file)
 		}
 		defer reader.Close()
 
-		parsedJPG, err := webp.Decode(reader, nil)
+		img, err := webp.Decode(reader, nil)
 		if err != nil {
-			timber.Fatal(err, "parsing JPEG failed for", file)
+			timber.Fatal(err, "parsing webp failed for", file)
+		}
+		if max(img.Bounds().Dx(), img.Bounds().Dy()) > MAX_SIZE {
+			img = shrink(img)
+			err = save(path, img)
+			if err != nil {
+				timber.Fatal(err, "saving smaller version failed for", file)
+			}
+			timber.Done("shrunk", file)
 		}
 		var (
-			width      = parsedJPG.Bounds().Dx()
-			height     = parsedJPG.Bounds().Dy()
+			width      = img.Bounds().Dx()
+			height     = img.Bounds().Dy()
 			components = 2
 		)
-		blurData, err := blurhash.Encode(components, components, parsedJPG)
+		blurData, err := blurhash.Encode(components, components, img)
 		if err != nil {
 			timber.Fatal(err, "creating blur data for", file, "failed")
 		}
@@ -129,4 +147,34 @@ func main() {
 		timber.Fatal(err, "failed to write code to clipboard")
 	}
 	timber.Done("code copied to clipboard")
+}
+
+func shrink(img image.Image) image.Image {
+	var (
+		width  = img.Bounds().Dx()
+		height = img.Bounds().Dy()
+		size   = max(width, height)
+		small  = image.NewNRGBA(image.Rect(0, 0, width*MAX_SIZE/size, height*MAX_SIZE/size))
+	)
+	draw.CatmullRom.Scale(small, small.Bounds(), img, img.Bounds(), draw.Src, nil)
+	return small
+}
+
+func save(path string, img image.Image) error {
+	options, err := encoder.NewLossyEncoderOptions(encoder.PresetPhoto, QUALITY)
+	if err != nil {
+		return fmt.Errorf("creating encoder options: %w", err)
+	}
+
+	var out bytes.Buffer
+	err = webp.Encode(&out, img, options)
+	if err != nil {
+		return fmt.Errorf("encoding webp: %w", err)
+	}
+
+	err = os.WriteFile(path, out.Bytes(), 0o644)
+	if err != nil {
+		return fmt.Errorf("writing file: %w", err)
+	}
+	return nil
 }

@@ -7,6 +7,7 @@ require (
 	github.com/buckket/go-blurhash v1.1.0
 	github.com/kolesa-team/go-webp v1.0.5
 	go.mattglei.ch/timber v1.5.1
+	golang.org/x/image v0.35.0
 	golang.org/x/text v0.33.0
 )
 
