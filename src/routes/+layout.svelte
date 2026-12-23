@@ -7,10 +7,8 @@
 	import Nav from '$lib/nav.svelte';
 	import Fonts from '$lib/fonts.svelte';
 	import { page } from '$app/state';
-	import { Layout, siteName } from '@gleich/ui';
+	import { Layout } from '@gleich/ui';
 	import { onMount, type Snippet } from 'svelte';
-
-	siteName.set('mattglei.ch');
 
 	const { children }: { children: Snippet } = $props();
 

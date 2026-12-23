@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Section from '$lib/index/section.svelte';
+	import { Link, Section } from '@gleich/ui';
 	import dayjs from 'dayjs';
 	import Experience from './experience.svelte';
 	import Resume from '$lib/resume.svelte';
@@ -7,14 +7,13 @@
 
 <Section name="Experience">
 	<p>
-		Here are some of my professional software experiences, working with startups like <a
-			href="https://www.anthropic.com/news/anthropic-acquires-stainless"
-			target="_blank">Stainless</a
+		Here are some of my professional software experiences, working with startups like <Link
+			href="https://www.anthropic.com/news/anthropic-acquires-stainless">Stainless</Link
 		>
 		as well as large-mature fintech companies like
-		<a href="https://bottomline.com" target="_blank">Bottomline Technologies</a>. You can find more
+		<Link href="https://bottomline.com">Bottomline Technologies</Link>. You can find more
 		information in my <Resume /> or on my
-		<a href="https://linkedin.com/matt-gleich" target="_blank">LinkedIn</a>.
+		<Link href="https://linkedin.com/matt-gleich">LinkedIn</Link>.
 	</p>
 
 	<div class="experiences">

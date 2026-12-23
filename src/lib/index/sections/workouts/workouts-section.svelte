@@ -5,8 +5,8 @@
 	import { type Workout as LcpWorkout } from '$lib/lcp/workouts';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import ViewButton from '$lib/view-button.svelte';
-	import { Error } from '@gleich/ui';
-	import Section from '../../section.svelte';
+	import { Error, Link } from '@gleich/ui';
+	import LiveSection from '../../live-section.svelte';
 	import Workout from './workout.svelte';
 	import { resolve } from '$app/paths';
 	import { source } from 'sveltekit-sse';
@@ -35,7 +35,7 @@
 	});
 </script>
 
-<Section
+<LiveSection
 	name="Workouts"
 	liveData={{
 		sources: [
@@ -59,17 +59,14 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="workouts" height={521.59} />
+		<SectionLoading name="workouts" height={536.09} />
 	{:else if workouts}
 		<p>
 			One of my favorite things is staying active and enjoying the outdoors. I grew up in New
 			Hampshire hiking, biking, snowshoeing, and traveling with my family. Out of all of those
 			things I especially love cycling mainly through gravel cycling, road cycling, and mountain
 			biking. Recently I've been getting into lifting which has been a ton of fun. Below are 2 of my
-			most recent <a href={stravaURL} rel="external" target="_blank">Strava</a>/<a
-				href={hevyURL}
-				rel="external">Hevy</a
-			>
+			most recent <Link href={stravaURL}>Strava</Link>/<Link href={hevyURL}>Hevy</Link>
 			workouts:
 		</p>
 		<div class="workouts">
@@ -85,7 +82,7 @@
 	{:else}
 		<Error msg="Failed to load workout data" />
 	{/if}
-</Section>
+</LiveSection>
 
 <style>
 	.workouts {

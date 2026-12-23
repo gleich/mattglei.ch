@@ -1,11 +1,11 @@
 <script lang="ts">
 	import SteamIcon from '$lib/icons/steam-icon.svelte';
 	import ScrollRow from '$lib/index/scroll-row.svelte';
-	import Section from '$lib/index/section.svelte';
+	import LiveSection from '$lib/index/live-section.svelte';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import type { Game } from '$lib/lcp/steam';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
-	import { Error } from '@gleich/ui';
+	import { Error, Link } from '@gleich/ui';
 	import { onMount } from 'svelte';
 	import { source } from 'sveltekit-sse';
 	import { flip } from 'svelte/animate';
@@ -32,7 +32,7 @@
 	});
 </script>
 
-<Section
+<LiveSection
 	name="Games"
 	liveData={{
 		sources: [{ name: 'Steam', icon: SteamIcon, url: 'https://store.steampowered.com/about/' }],
@@ -41,20 +41,19 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="games" height={446} />
+		<SectionLoading name="games" height={458.09} />
 	{:else if games}
 		<p>
 			To relax I like to occasionally play games with some of my friends. My favorite game of all
-			time is <a href="https://www.firewatchgame.com" target="_blank">Firewatch</a> (I've probably
-			replayed it ~8 times over the years). I'm also a huge fan of games made by
-			<a href="https://www.rockstargames.com/" target="_blank">Rockstar</a>, particularly
-			<a href="https://www.rockstargames.com/reddeadredemption2" target="_blank"
-				>Red Dead Redemption II</a
-			>. Here are my recently played games from
-			<a href="https://store.steampowered.com/about/" target="_blank">Steam</a>:
+			time is <Link href="https://www.firewatchgame.com">Firewatch</Link> (I've probably replayed it ~8
+			times over the years). I'm also a huge fan of games made by
+			<Link href="https://www.rockstargames.com/">Rockstar</Link>, particularly
+			<Link href="https://www.rockstargames.com/reddeadredemption2">Red Dead Redemption II</Link>.
+			Here are my recently played games from
+			<Link href="https://store.steampowered.com/about/">Steam</Link>:
 		</p>
 
-		<ScrollRow title="Recently Played Games" label="games" items={games}>
+		<ScrollRow title="Recently Played Games">
 			{#each games.slice(0, 10) as game (game.app_id)}
 				<div
 					class="game"
@@ -68,17 +67,16 @@
 	{:else}
 		<Error msg="Failed to load game data" />
 	{/if}
-</Section>
+</LiveSection>
 
 <style>
 	.game {
-		flex: 0 0 200px;
-		min-width: 0;
+		width: 200px;
 	}
 
 	@media (max-width: 500px) {
 		.game {
-			flex-basis: 150px;
+			width: 150px;
 		}
 	}
 </style>

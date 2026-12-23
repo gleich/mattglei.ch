@@ -12,6 +12,7 @@ html {
 		sans-serif;
 	font-weight: 500;
 	overscroll-behavior-y: none;
+	scroll-padding-top: 20px;
 }
 
 h1,
@@ -61,8 +62,9 @@ ol > p {
 .button-label {
 	display: block;
 	text-align: center;
-	background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
-	color: color-mix(in srgb, var(--button-foreground) 82%, transparent);
+	background-color: var(--button-gradient-bottom);
+	background-image: linear-gradient(to bottom, var(--button-gradient-top), transparent);
+	color: color-mix(in srgb, var(--button-foreground) 88%, transparent);
 	border: none;
 	font-family: inherit;
 	font-size: inherit;
@@ -70,7 +72,9 @@ ol > p {
 	line-height: 1;
 	border-radius: var(--border-radius);
 	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent),
+		inset 0 0 0 1px var(--button-border),
+		inset 0 2px 0 var(--button-highlight),
+		inset 0 -2px 1px var(--button-lowlight),
 		0 1px 2px rgba(0, 0, 0, 0.15);
 	transition:
 		color 0.15s var(--ease),
@@ -82,16 +86,15 @@ ol > p {
 a:hover .button-label,
 a:focus-visible .button-label {
 	cursor: pointer;
-	background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+	background-color: var(--button-gradient-top);
 	color: var(--button-foreground);
-	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 13%, transparent),
-		0 3px 8px rgba(0, 0, 0, 0.22);
 }
 
 a:active .button-label {
 	transform: translateY(1px);
+	background-color: var(--button-gradient-bottom);
+	background-image: none;
 	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent),
-		0 1px 1px rgba(0, 0, 0, 0.2);
+		inset 0 0 0 1px var(--button-border),
+		inset 0 2px 4px var(--button-inner-shadow);
 }

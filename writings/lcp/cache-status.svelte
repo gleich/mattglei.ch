@@ -57,7 +57,8 @@
 		font-family: 'Inter', 'Inter Fallback', sans-serif;
 		font-weight: 700;
 		background-color: var(--section-name-background-color);
-		box-shadow: inset 0px 0px 6px var(--box-shadow-color);
+		background-image: var(--section-name-gradient);
+		box-shadow: 0px 1px 2px var(--box-shadow-color);
 		border: 1px solid var(--border);
 		border-top: 0;
 		border-left: 0;

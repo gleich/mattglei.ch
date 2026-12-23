@@ -1,11 +1,11 @@
 <script lang="ts">
 	import AppleMusicIcon from '$lib/icons/apple-music-icon.svelte';
 	import ScrollRow from '$lib/index/scroll-row.svelte';
-	import Section from '$lib/index/section.svelte';
+	import LiveSection from '$lib/index/live-section.svelte';
 	import type { AppleMusicPlaylistSummary, AppleMusicSong, CacheData } from '$lib/lcp/applemusic';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
-	import { Error } from '@gleich/ui';
+	import { Error, Link } from '@gleich/ui';
 	import Playlist from './playlist.svelte';
 	import Song from './song.svelte';
 	import { source } from 'sveltekit-sse';
@@ -52,7 +52,7 @@
 	});
 </script>
 
-<Section
+<LiveSection
 	name="Music"
 	liveData={{
 		sources: [
@@ -63,7 +63,7 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="music" height={699.69} />
+		<SectionLoading name="music" height={726.19} />
 	{:else if recentlyPlayed && playlists}
 		<p>
 			I love a lot of different types of music ranging from electronic to jazz. A few of my favorite
@@ -73,12 +73,12 @@
 				{#if index + 1 === favArtists.length}
 					and
 				{/if}
-				<a href={artist.url} target="_blank" rel="noopener noreferrer">{artist.name}</a>
+				<Link href={artist.url}>{artist.name}</Link>
 			{/each}. Below is my recently played music as well as a collection of playlists that I've made
 			over the years.
 		</p>
 
-		<ScrollRow title="Recently Played Songs" label="songs" items={recentlyPlayed}>
+		<ScrollRow title="Recently Played Songs">
 			{#each recentlyPlayed as song (song.id)}
 				<div
 					class="song"
@@ -90,7 +90,7 @@
 			{/each}
 		</ScrollRow>
 
-		<ScrollRow title="Playlists" label="playlists" items={playlists}>
+		<ScrollRow title="Playlists">
 			{#each playlists as playlist (playlist.id)}
 				<Playlist {playlist} />
 			{/each}
@@ -98,16 +98,16 @@
 	{:else}
 		<Error msg="Failed to load music data" />
 	{/if}
-</Section>
+</LiveSection>
 
 <style>
 	.song {
-		min-width: 200px;
+		width: 200px;
 	}
 
 	@media (max-width: 500px) {
 		.song {
-			min-width: 150px;
+			width: 150px;
 		}
 	}
 </style>

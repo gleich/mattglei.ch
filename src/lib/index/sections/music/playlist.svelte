@@ -61,6 +61,10 @@
 		height: 100%;
 	}
 
+	.collage-image :global(img) {
+		border-radius: 0;
+	}
+
 	.name {
 		border-top: 1px solid var(--border);
 		border-bottom: 1px solid var(--border);

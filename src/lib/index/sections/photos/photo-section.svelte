@@ -1,7 +1,7 @@
 <script>
 	import PhotoGallery from '$lib/index/sections/photos/photo-gallery.svelte';
 	import ViewButton from '$lib/view-button.svelte';
-	import Section from '../../section.svelte';
+	import { Link, Section } from '@gleich/ui';
 
 	const yearsSince = new Date().getFullYear() - 2016;
 </script>
@@ -12,7 +12,7 @@
 		mainly landscapes and macro, I've recently delved into automotive photography, especially during my
 		time college with the RIT car club. I primarily use Nikon gear, with my current camera being a Nikon
 		Z7II. Below is a few of my favorite photo's I've taken over the years. You can see more of my photos
-		over on my <a href="https://instagram.com/mattglei.ch" target="_blank">Instagram</a>.
+		over on my <Link href="https://instagram.com/mattglei.ch">Instagram</Link>.
 	</p>
 	<PhotoGallery count={6} />
 	<a class="view-more" href="/photos"><ViewButton of="photo gallery" /></a>

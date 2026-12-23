@@ -1,19 +1,18 @@
 <script lang="ts">
-	import { Card } from '@gleich/ui';
+	import { Section } from '@gleich/ui';
 	import type { Snippet } from 'svelte';
 
 	const { title, children }: { title: string; children: Snippet } = $props();
+	const id = $derived(
+		title
+			.toLowerCase()
+			.match(/[a-z0-9]+/g)
+			?.join('-')
+	);
 </script>
 
-<Card>
-	<h4>{title}</h4>
+<Section name={title} {id}>
 	<div class="markdown markdown-section">
 		{@render children()}
 	</div>
-</Card>
-
-<style>
-	h4 {
-		margin-bottom: 10px;
-	}
-</style>
+</Section>

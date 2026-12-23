@@ -4,7 +4,7 @@
 	import SpeedometerIcon from '$lib/icons/speedometer-icon.svelte';
 	import { renderDuration } from '$lib/time';
 	import Since from '$lib/time/since.svelte';
-	import { Card } from '@gleich/ui';
+	import { Section } from '@gleich/ui';
 	import { type Component, type Snippet } from 'svelte';
 
 	export interface Source {
@@ -21,86 +21,64 @@
 		loadSeconds?: number;
 	}
 
-	const { name, liveData, children }: { name: string; liveData?: LiveData; children: Snippet } =
+	const { name, liveData, children }: { name: string; liveData: LiveData; children: Snippet } =
 		$props();
 </script>
 
-<Card padding="0">
-	<section id={name.toLowerCase()}>
-		<div class="header-container">
-			<h3 class="section-name">{name}</h3>
-			{#if liveData}
-				<div class="live">
-					<span class="heartbeat"><HeartbeatIcon /></span>
-					<p class="live-from"><span class="live-word">LIVE</span> FROM</p>
-					{#each liveData.sources as source, index (source.name)}
-						<a class="live-source" href={source.url} target="_blank">
-							<div
-								class="live-source-icon"
-								style={`margin-left: ${source.iconLeftMargin ?? '10px'}; margin-right: ${source.iconRightMargin ?? '9px'}`}
-							>
-								<source.icon />
-							</div>
-							<p class="live-source-name">{source.name.toUpperCase()}</p>
-						</a>
-						{#if index + 1 != liveData.sources.length}
-							<p class="live-source-separator">/</p>
-						{/if}
-					{/each}
-				</div>
-			{/if}
-		</div>
-		<div class="children">
-			{@render children()}
-		</div>
-		{#if liveData}
-			<p class="updated-container">
-				{#if liveData.updated}
-					<span class="cached">
-						<span class="layers-icon"><LayersIcon /></span>
-						<span class="label">Cached by <a href="/writing/lcp" class="lcp-link">lcp</a></span>
-						<span class="value"><Since time={liveData.updated} /></span>
-					</span>
-					{#if liveData.loadSeconds !== undefined}
-						<span class="load-time">
-							<span class="speedometer-icon"><SpeedometerIcon /></span>
-							<span class="label">Loaded in</span>
-							<span class="value">{renderDuration(liveData.loadSeconds)}</span>
-						</span>
-					{/if}
-				{:else}
-					<span class="loading"> loading </span>
+<div class="live-section">
+	<Section {name}>
+		<div class="live">
+			<span class="heartbeat"><HeartbeatIcon /></span>
+			<p class="live-from"><span class="live-word">LIVE</span> FROM</p>
+			{#each liveData.sources as source, index (source.name)}
+				<a class="live-source" href={source.url} target="_blank">
+					<div
+						class="live-source-icon"
+						style={`margin-left: ${source.iconLeftMargin ?? '10px'}; margin-right: ${source.iconRightMargin ?? '9px'}`}
+					>
+						<source.icon />
+					</div>
+					<p class="live-source-name">{source.name.toUpperCase()}</p>
+				</a>
+				{#if index + 1 != liveData.sources.length}
+					<p class="live-source-separator">/</p>
 				{/if}
-			</p>
-		{/if}
-	</section>
-</Card>
+			{/each}
+		</div>
+		{@render children()}
+		<p class="updated-container">
+			{#if liveData.updated}
+				<span class="cached">
+					<span class="layers-icon"><LayersIcon /></span>
+					<span class="label">Cached by <a href="/writing/lcp" class="lcp-link">lcp</a></span>
+					<span class="value"><Since time={liveData.updated} /></span>
+				</span>
+				{#if liveData.loadSeconds !== undefined}
+					<span class="load-time">
+						<span class="speedometer-icon"><SpeedometerIcon /></span>
+						<span class="label">Loaded in</span>
+						<span class="value">{renderDuration(liveData.loadSeconds)}</span>
+					</span>
+				{/if}
+			{:else}
+				<span class="loading"> loading </span>
+			{/if}
+		</p>
+	</Section>
+</div>
 
 <style>
-	section {
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-	}
-
-	.header-container {
-		display: flex;
-		justify-content: space-between;
-	}
-
-	.section-name {
-		background-color: var(--section-name-background-color);
-		border: 1px solid var(--border);
-		border-top: 0;
-		border-left: 0;
-		padding: 2px 15px;
-		padding-bottom: 3px;
-		border-bottom-right-radius: var(--border-radius);
-		box-shadow: inset 0px 0px 6px var(--box-shadow-color);
+	.live-section {
+		--section-padding: 10px;
+		position: relative;
 	}
 
 	.live {
+		position: absolute;
+		top: 1px;
+		right: 1px;
 		background-color: var(--red-background);
+		border-top-right-radius: calc(var(--border-radius) - 1px);
 		border-bottom-left-radius: var(--border-radius);
 		border-left: 1px solid var(--red-border);
 		border-bottom: 1px solid var(--red-border);
@@ -155,18 +133,11 @@
 		color: var(--red-foreground);
 	}
 
-	.children {
-		padding: 10px;
-		padding-top: 10px;
-		display: flex;
-		flex-direction: column;
-		gap: var(--section-content-gap, 15px);
-	}
-
 	.updated-container {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		margin: 0 calc(var(--section-padding) * -1) calc(var(--section-padding) * -1);
 		padding: 5px 12px;
 		color: var(--green-foreground);
 		background: var(--green-background);
@@ -233,13 +204,8 @@
 	}
 
 	@media (max-width: 450px) {
-		.children {
-			padding: 5px;
-		}
-
-		.section-name {
-			padding-top: 3px;
-			padding-bottom: 4px;
+		.live-section {
+			--section-padding: 5px;
 		}
 
 		.live {
@@ -261,20 +227,15 @@
 			padding-left: 0px;
 		}
 
-		.updated-container {
-			margin-top: 10px;
-		}
-
 		.layers-icon {
 			display: none;
 		}
 	}
 
 	@media (max-width: 370px) {
-		.section-name {
-			padding-left: 8px;
-			padding-right: 8px;
-			box-shadow: inset 0px 0px 4px var(--box-shadow-color);
+		.live-from,
+		.live-source-name {
+			font-size: 11.5px;
 		}
 	}
 

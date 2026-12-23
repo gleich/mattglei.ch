@@ -17,7 +17,7 @@
 		title={`${response.playlist.name} Playlist`}
 		description={`${response.playlist.track_count} tracks`}
 		opengraphImage={response.playlist.tracks[0]?.album_art_url
-			? { url: response.playlist.tracks[0]?.album_art_url, height: '600', width: '600' }
+			? { url: response.playlist.tracks[0]?.album_art_url, height: 600, width: 600 }
 			: undefined}
 	/>
 {:else}

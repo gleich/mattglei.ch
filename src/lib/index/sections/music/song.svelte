@@ -51,6 +51,10 @@
 		position: relative;
 	}
 
+	.image :global(img) {
+		border-radius: 0;
+	}
+
 	.no-album-art-container {
 		width: 100%;
 		height: 100%;

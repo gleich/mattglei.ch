@@ -1,12 +1,12 @@
 <script lang="ts">
 	import GithubIcon from '$lib/icons/github-icon.svelte';
-	import Section from '$lib/index/section.svelte';
+	import LiveSection from '$lib/index/live-section.svelte';
 	import type { Repository } from '$lib/lcp/github';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import Since from '$lib/time/since.svelte';
 	import ViewButton from '$lib/view-button.svelte';
-	import { Card, Error } from '@gleich/ui';
+	import { Card, Error, Link } from '@gleich/ui';
 	import { onMount } from 'svelte';
 	import { source } from 'sveltekit-sse';
 
@@ -52,7 +52,7 @@
 	});
 </script>
 
-<Section
+<LiveSection
 	name="Projects"
 	liveData={{
 		sources: [{ name: 'GitHub', icon: GithubIcon, url: 'https://github.com' }],
@@ -61,18 +61,17 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="projects" height={442.5} />
+		<SectionLoading name="projects" height={427} />
 	{:else if projects}
 		<p class="intro">
-			I love to build and explore everything from <a
-				href="https://github.com/gleich/pcbs"
-				target="_blank">PCBs</a
+			I love to build and explore everything from <Link href="https://github.com/gleich/pcbs"
+				>PCBs</Link
 			>
-			to <a href="https://github.com/gleich/lcp" target="_blank">REST APIs</a>. Recently I've really
-			been enjoying working with
-			<a href="https://svelte.dev" target="_blank">Svelte/SvelteKit</a>
-			and the <a href="https://go.dev" target="_blank">Go Programming Language</a>. Here are a few
-			of my top projects that are open-source from my GitHub:
+			to <Link href="https://github.com/gleich/lcp">REST APIs</Link>. Recently I've really been
+			enjoying working with
+			<Link href="https://svelte.dev">Svelte/SvelteKit</Link>
+			and the <Link href="https://go.dev">Go Programming Language</Link>. Here are a few of my top
+			projects that are open-source from my GitHub:
 		</p>
 		<div class="projects">
 			{#each displayProjects as project (project.id)}
@@ -106,7 +105,7 @@
 	{:else}
 		<Error msg="Failed to load project data" />
 	{/if}
-</Section>
+</LiveSection>
 
 <style>
 	.projects {
