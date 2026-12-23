@@ -79,10 +79,17 @@
 	}
 
 	.view-more {
-		margin: 10px;
-		padding: 3px 0px;
+		padding: 11px 0;
 		font-size: 14px;
-		width: calc(100% - 20px);
+		border-radius: 0 0 calc(var(--border-radius) - 1px) calc(var(--border-radius) - 1px);
+		box-shadow:
+			inset 0 2px 0 var(--button-highlight),
+			inset 0 -2px 1px var(--button-lowlight);
+	}
+
+	.container:active .view-more {
+		transform: none;
+		box-shadow: inset 0 2px 4px var(--button-inner-shadow);
 	}
 
 	@media (max-width: 500px) {
