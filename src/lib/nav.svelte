@@ -115,7 +115,6 @@
 		align-items: center;
 		justify-content: space-between;
 		z-index: 99;
-		overflow: hidden;
 		width: 100%;
 	}
 
