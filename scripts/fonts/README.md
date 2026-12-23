@@ -6,9 +6,9 @@ looks in [/static/fonts](../../static/fonts/) and automatically generates the fo
 /* generated from /scripts/fonts. do not manually edit. */
 
 @font-face {
-	font-family: 'IBM Plex Mono';
-	src: url('/fonts/ibm_plex_mono/variable_100_700.woff2?v=d04b4882');
-	font-weight: 100 700;
+	font-family: 'Geist Mono';
+	src: url('/fonts/geist_mono/variable_100_900.woff2?v=5a67f902');
+	font-weight: 100 900;
 	font-display: swap;
 }
 
@@ -26,7 +26,7 @@ looks in [/static/fonts](../../static/fonts/) and automatically generates the fo
 <svelte:head>
 	<link
 		rel="preload"
-		href="/fonts/ibm_plex_mono/variable_100_700.woff2?v=d04b4882"
+		href="/fonts/geist_mono/variable_100_900.woff2?v=5a67f902"
 		as="font"
 		type="font/woff2"
 		crossorigin="anonymous"

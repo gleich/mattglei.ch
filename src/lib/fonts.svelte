@@ -3,7 +3,7 @@
 <svelte:head>
 	<link
 		rel="preload"
-		href="/fonts/ibm_plex_mono/variable_100_700.woff2?v=d04b4882"
+		href="/fonts/geist_mono/variable_100_900.woff2?v=5a67f902"
 		as="font"
 		type="font/woff2"
 		crossorigin="anonymous"

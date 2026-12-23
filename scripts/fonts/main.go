@@ -102,9 +102,9 @@ func collectFonts() []font {
 		hash := sha256.Sum256(data)
 
 		fonts = append(fonts, font{
-			family: strings.ReplaceAll(titleCaser.String(
+			family: titleCaser.String(
 				strings.ReplaceAll(filepath.Base(filepath.Dir(path)), "_", " "),
-			), "Ibm", "IBM"),
+			),
 			weight: weight,
 			style:  style,
 			src: fmt.Sprintf(

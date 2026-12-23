@@ -102,7 +102,7 @@
 }
 
 .markdown :not(pre) > code {
-	font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+	font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 	font-size: 0.9em;
 	line-height: inherit;
 	overflow-wrap: anywhere;

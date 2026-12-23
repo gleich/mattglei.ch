@@ -87,7 +87,7 @@
 	.online,
 	.offline,
 	.loading {
-		font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 		display: flex;
 		align-items: center;
 		padding: 4px 10px;

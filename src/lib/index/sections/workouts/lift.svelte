@@ -173,7 +173,7 @@
 
 	.index {
 		color: grey;
-		font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 		font-weight: 400;
 	}
 

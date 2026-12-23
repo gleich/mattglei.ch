@@ -85,7 +85,7 @@
 		display: flex;
 		align-items: center;
 		padding: 4px 12px 4px 10px;
-		font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 		font-weight: 500;
 		height: 28px;
 		flex-grow: 0;
@@ -142,7 +142,7 @@
 		color: var(--green-foreground);
 		background: var(--green-background);
 		border-top: 1px solid var(--green-border);
-		font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 		font-weight: 500;
 		font-size: 13.5px;
 	}
