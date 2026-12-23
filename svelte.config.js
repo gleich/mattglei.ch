@@ -31,7 +31,10 @@ const config = {
 		alias: {
 			$writings: './writings'
 		},
-		adapter: adapter()
+		adapter: adapter(),
+		prerender: {
+			origin: 'https://mattglei.ch'
+		}
 	}
 };
 
