@@ -5,21 +5,23 @@
    font-family stack. */
 
 @font-face {
-	font-family: 'IBM Plex Sans Fallback';
+	font-family: 'Inter Fallback';
 	src: local('Arial'), local('ArialMT');
-	ascent-override: 99.1206%;
-	descent-override: 26.5933%;
+	font-weight: 500;
+	ascent-override: 89.5211%;
+	descent-override: 22.29%;
 	line-gap-override: 0%;
-	size-adjust: 103.4094%;
+	size-adjust: 108.2147%;
 }
 
 @font-face {
 	font-family: 'Inter Fallback';
-	src: local('Arial'), local('ArialMT');
-	ascent-override: 86.6277%;
-	descent-override: 21.5696%;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+	font-weight: 800;
+	ascent-override: 93.2695%;
+	descent-override: 23.2233%;
 	line-gap-override: 0%;
-	size-adjust: 111.8291%;
+	size-adjust: 103.8657%;
 }
 
 @font-face {

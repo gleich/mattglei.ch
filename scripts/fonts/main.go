@@ -24,7 +24,7 @@ const (
 
 type font struct {
 	family string
-	weight int
+	weight string
 	src    string
 	style  string
 }
@@ -45,16 +45,16 @@ func main() {
 
 func collectFonts() []font {
 	var (
-		weights = map[string]int{
-			"thin":       100,
-			"extra_thin": 200,
-			"light":      300,
-			"normal":     400,
-			"medium":     500,
-			"semibold":   600,
-			"bold":       700,
-			"extra_bold": 800,
-			"black":      900,
+		weights = map[string]string{
+			"thin":       "100",
+			"extra_thin": "200",
+			"light":      "300",
+			"normal":     "400",
+			"medium":     "500",
+			"semibold":   "600",
+			"bold":       "700",
+			"extra_bold": "800",
+			"black":      "900",
 		}
 		titleCaser = cases.Title(language.AmericanEnglish, cases.Compact)
 		fonts      = []font{}
@@ -80,14 +80,13 @@ func collectFonts() []font {
 			)
 		}
 
-		var weight int
-		for weightName, w := range weights {
-			if strings.HasPrefix(filename, weightName) {
-				weight = w
-				break
-			}
+		name := strings.TrimSuffix(strings.TrimSuffix(filename, ".woff2"), "_italic")
+		weight := weights[name]
+		weightRange, variable := strings.CutPrefix(name, "variable_")
+		if variable {
+			weight = strings.ReplaceAll(weightRange, "_", " ")
 		}
-		if weight == 0 {
+		if weight == "" {
 			timber.FatalMsg("invalid font weight for", path)
 		}
 
@@ -129,7 +128,7 @@ func writeCSS(fonts []font) {
 		css.WriteString("\n@font-face {\n")
 		css.WriteString(fmt.Sprintf("\tfont-family: '%s';\n", f.family))
 		css.WriteString(fmt.Sprintf("\tsrc: url('%s');\n", f.src))
-		css.WriteString(fmt.Sprintf("\tfont-weight: %d;\n", f.weight))
+		css.WriteString(fmt.Sprintf("\tfont-weight: %s;\n", f.weight))
 		css.WriteString("\tfont-display: swap;\n")
 		if f.style != "" {
 			css.WriteString(fmt.Sprintf("\tfont-style: %s;\n", f.style))

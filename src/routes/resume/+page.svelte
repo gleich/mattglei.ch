@@ -320,24 +320,8 @@
 <style>
 	@font-face {
 		font-family: 'Resume Inter';
-		src: url('/resume/fonts/inter-regular.woff2') format('woff2');
-		font-weight: 400;
-		font-style: normal;
-		font-display: optional;
-	}
-
-	@font-face {
-		font-family: 'Resume Inter';
-		src: url('/resume/fonts/inter-semibold.woff2') format('woff2');
-		font-weight: 600;
-		font-style: normal;
-		font-display: optional;
-	}
-
-	@font-face {
-		font-family: 'Resume Inter';
-		src: url('/resume/fonts/inter-bold.woff2') format('woff2');
-		font-weight: 700;
+		src: url('/resume/fonts/inter-variable.woff2') format('woff2');
+		font-weight: 400 700;
 		font-style: normal;
 		font-display: optional;
 	}
@@ -381,6 +365,7 @@
 		font-family: 'Resume Inter', 'Inter Fallback', Arial, sans-serif;
 		font-size: 0.9375rem;
 		font-weight: 400;
+		font-variation-settings: 'opsz' 18;
 		font-feature-settings: normal;
 		font-variant-ligatures: none;
 		line-height: 1.25;
@@ -411,6 +396,7 @@
 		font-family: inherit;
 		font-size: 2.737em;
 		font-weight: 700;
+		font-variation-settings: 'opsz' 28;
 		line-height: 1.12;
 		text-wrap: wrap;
 	}

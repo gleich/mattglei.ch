@@ -61,7 +61,7 @@
 								count: 6,
 								color: 'rgb(100, 100, 100)',
 								font: {
-									family: 'IBM Plex Sans'
+									family: 'Inter'
 								}
 							}
 						}

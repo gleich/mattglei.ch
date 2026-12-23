@@ -22,15 +22,13 @@
 
 <svelte:head>
 	{#if mounted || page.route.id === '/resume'}
-		{#each ['regular', 'semibold', 'bold'] as weight (weight)}
-			<link
-				rel="preload"
-				href="/resume/fonts/inter-{weight}.woff2"
-				as="font"
-				type="font/woff2"
-				crossorigin="anonymous"
-			/>
-		{/each}
+		<link
+			rel="preload"
+			href="/resume/fonts/inter-variable.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
 	{/if}
 </svelte:head>
 
