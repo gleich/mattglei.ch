@@ -1,5 +1,7 @@
 <script lang="ts">
 	import AppleMusicIcon from '$lib/icons/apple-music-icon.svelte';
+	import MusicIcon from '$lib/icons/music-icon.svelte';
+	import PlaylistIcon from '$lib/icons/playlist-icon.svelte';
 	import ScrollRow from '$lib/index/scroll-row.svelte';
 	import LiveSection from '$lib/index/live-section.svelte';
 	import type { AppleMusicPlaylistSummary, AppleMusicSong, CacheData } from '$lib/lcp/applemusic';
@@ -63,7 +65,7 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="music" height={726.19} />
+		<SectionLoading name="music" height={761.69} />
 	{:else if recentlyPlayed && playlists}
 		<p>
 			I love a lot of different types of music ranging from electronic to jazz. A few of my favorite
@@ -78,7 +80,7 @@
 			over the years.
 		</p>
 
-		<ScrollRow title="Recently Played Songs">
+		<ScrollRow title="Recently Played Songs" icon={MusicIcon}>
 			{#each recentlyPlayed as song (song.id)}
 				<div
 					class="song"
@@ -90,7 +92,7 @@
 			{/each}
 		</ScrollRow>
 
-		<ScrollRow title="Playlists">
+		<ScrollRow title="Playlists" icon={PlaylistIcon}>
 			{#each playlists as playlist (playlist.id)}
 				<Playlist {playlist} />
 			{/each}

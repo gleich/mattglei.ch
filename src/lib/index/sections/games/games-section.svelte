@@ -1,4 +1,5 @@
 <script lang="ts">
+	import GamepadIcon from '$lib/icons/gamepad-icon.svelte';
 	import SteamIcon from '$lib/icons/steam-icon.svelte';
 	import ScrollRow from '$lib/index/scroll-row.svelte';
 	import LiveSection from '$lib/index/live-section.svelte';
@@ -41,7 +42,7 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="games" height={458.09} />
+		<SectionLoading name="games" height={475.84} />
 	{:else if games}
 		<p>
 			To relax I like to occasionally play games with some of my friends. My favorite game of all
@@ -53,7 +54,7 @@
 			<Link href="https://store.steampowered.com/about/">Steam</Link>:
 		</p>
 
-		<ScrollRow title="Recently Played Games">
+		<ScrollRow title="Recently Played Games" icon={GamepadIcon}>
 			{#each games.slice(0, 10) as game (game.app_id)}
 				<div
 					class="game"

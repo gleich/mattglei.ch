@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { Carousel } from '@gleich/ui';
-	import type { Snippet } from 'svelte';
+	import type { Component, Snippet } from 'svelte';
 
-	const { title, children }: { title: string; children: Snippet } = $props();
+	const {
+		title,
+		icon: Icon,
+		children
+	}: { title: string; icon: Component; children: Snippet } = $props();
 </script>
 
 <div class="scroll-row">
-	<h3>{title}</h3>
+	<h3>
+		<span class="icon"><Icon /></span>
+		{title}
+	</h3>
 	<Carousel>
 		{@render children()}
 	</Carousel>
@@ -22,16 +29,21 @@
 	h3 {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		font-size: 14px;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
+		gap: 8px;
+		margin: 0 calc(var(--section-padding) * -1);
+		padding: 5px var(--section-padding);
+		font-size: 19px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		background-color: var(--button-background);
+		border: solid var(--border);
+		border-width: 1px 0;
 	}
 
-	h3::before,
-	h3::after {
-		content: '';
-		flex: 1;
-		border-top: 1px solid var(--border);
+	.icon {
+		display: flex;
+		flex: none;
+		width: 18px;
+		height: 18px;
 	}
 </style>
