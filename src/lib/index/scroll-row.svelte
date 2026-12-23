@@ -47,4 +47,8 @@
 		width: 18px;
 		height: 18px;
 	}
+
+	.scroll-row :global(section > .track) {
+		margin-right: calc(var(--section-padding) * -1);
+	}
 </style>
