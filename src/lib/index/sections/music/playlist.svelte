@@ -63,7 +63,6 @@
 
 	.name {
 		border-top: 1px solid var(--border);
-		border-bottom: 1px solid var(--border);
 		background-color: rgba(28, 21, 33, 0.7);
 		backdrop-filter: blur(4px);
 		color: white;
@@ -78,9 +77,7 @@
 		padding: 11px 0;
 		font-size: 14px;
 		border-radius: 0 0 calc(var(--border-radius) - 1px) calc(var(--border-radius) - 1px);
-		box-shadow:
-			inset 0 2px 0 var(--button-highlight),
-			inset 0 -2px 1px var(--button-lowlight);
+		box-shadow: inset 0 -2px 1px var(--button-lowlight);
 	}
 
 	.container:active .view-more {
