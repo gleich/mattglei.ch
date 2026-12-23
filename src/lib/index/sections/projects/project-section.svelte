@@ -2,7 +2,7 @@
 	import GithubIcon from '$lib/icons/github-icon.svelte';
 	import Section from '$lib/index/section.svelte';
 	import type { Repository } from '$lib/lcp/github';
-	import type { LcpResponse } from '$lib/lcp/lcp.server';
+	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import Since from '$lib/time/since.svelte';
 	import ViewButton from '$lib/view-button.svelte';
@@ -13,7 +13,7 @@
 	const {
 		projects: response,
 		loading
-	}: { projects?: LcpResponse<Repository[]> | null; loading?: boolean } = $props();
+	}: { projects?: LoadedLcpResponse<Repository[]> | null; loading?: boolean } = $props();
 
 	let projects = $derived<Repository[] | undefined>(response?.data);
 	let updated = $derived<Date | undefined>(response?.updated);
@@ -56,7 +56,8 @@
 	name="Projects"
 	liveData={{
 		sources: [{ name: 'GitHub', icon: GithubIcon, url: 'https://github.com' }],
-		updated
+		updated,
+		loadSeconds: response?.loadSeconds
 	}}
 >
 	{#if loading}

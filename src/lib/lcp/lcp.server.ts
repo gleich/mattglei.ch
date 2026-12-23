@@ -5,6 +5,10 @@ export interface LcpResponse<T> {
 	data: T;
 }
 
+export interface LoadedLcpResponse<T> extends LcpResponse<T> {
+	loadSeconds: number;
+}
+
 export enum Cache {
 	Workouts,
 	GitHub,
@@ -15,7 +19,7 @@ export enum Cache {
 export async function loadFromLCP<T>(
 	cache: Cache,
 	fetch: typeof globalThis.fetch
-): Promise<LcpResponse<T> | null> {
+): Promise<LoadedLcpResponse<T> | null> {
 	let pathName: string;
 	switch (cache) {
 		case Cache.Workouts:
@@ -38,6 +42,7 @@ export async function loadFromLCP<T>(
 	const timeoutId = setTimeout(() => controller.abort(), 15_000);
 
 	try {
+		const start = performance.now();
 		const res = await fetch(url, {
 			cache: 'no-store',
 			headers: {
@@ -47,7 +52,8 @@ export async function loadFromLCP<T>(
 		});
 
 		if (!res.ok) return null;
-		return await res.json();
+		const response: LcpResponse<T> = await res.json();
+		return { ...response, loadSeconds: (performance.now() - start) / 1000 };
 	} catch (err: unknown) {
 		if (err instanceof DOMException && err.name === 'AbortError') {
 			console.error(`Timed out after 15s: ${url}`);

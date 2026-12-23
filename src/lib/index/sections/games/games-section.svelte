@@ -2,7 +2,7 @@
 	import SteamIcon from '$lib/icons/steam-icon.svelte';
 	import ScrollRow from '$lib/index/scroll-row.svelte';
 	import Section from '$lib/index/section.svelte';
-	import type { LcpResponse } from '$lib/lcp/lcp.server';
+	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import type { Game } from '$lib/lcp/steam';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import { Error } from '@gleich/ui';
@@ -12,8 +12,10 @@
 	import { fly } from 'svelte/transition';
 	import GameCard from './game.svelte';
 
-	const { games: response, loading }: { games?: LcpResponse<Game[]> | null; loading?: boolean } =
-		$props();
+	const {
+		games: response,
+		loading
+	}: { games?: LoadedLcpResponse<Game[]> | null; loading?: boolean } = $props();
 	let games = $derived<Game[] | undefined>(response?.data);
 	let updated = $derived<Date | undefined>(response?.updated);
 
@@ -34,7 +36,8 @@
 	name="Games"
 	liveData={{
 		sources: [{ name: 'Steam', icon: SteamIcon, url: 'https://store.steampowered.com/about/' }],
-		updated
+		updated,
+		loadSeconds: response?.loadSeconds
 	}}
 >
 	{#if loading}

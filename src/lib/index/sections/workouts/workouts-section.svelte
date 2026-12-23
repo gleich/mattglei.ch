@@ -1,7 +1,7 @@
 <script lang="ts">
 	import HevyIcon from '$lib/icons/hevy-icon.svelte';
 	import StravaIcon from '$lib/icons/strava-icon.svelte';
-	import type { LcpResponse } from '$lib/lcp/lcp.server';
+	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import { type Workout as LcpWorkout } from '$lib/lcp/workouts';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import ViewButton from '$lib/view-button.svelte';
@@ -15,7 +15,7 @@
 	const {
 		workouts: response,
 		loading
-	}: { workouts?: LcpResponse<LcpWorkout[]> | null; loading?: boolean } = $props();
+	}: { workouts?: LoadedLcpResponse<LcpWorkout[]> | null; loading?: boolean } = $props();
 	let workouts = $derived<LcpWorkout[] | null>(response?.data ?? null);
 	let updated = $derived<Date | undefined>(response?.updated);
 
@@ -54,7 +54,8 @@
 				iconRightMargin: '8px'
 			}
 		],
-		updated
+		updated,
+		loadSeconds: response?.loadSeconds
 	}}
 >
 	{#if loading}

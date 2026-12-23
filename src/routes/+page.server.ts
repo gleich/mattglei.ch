@@ -1,11 +1,11 @@
 import type { CacheData } from '$lib/lcp/applemusic';
 import type { Repository } from '$lib/lcp/github';
-import { Cache, loadFromLCP, type LcpResponse } from '$lib/lcp/lcp.server';
+import { Cache, loadFromLCP, type LoadedLcpResponse } from '$lib/lcp/lcp.server';
 import type { Game } from '$lib/lcp/steam';
 import type { Workout } from '$lib/lcp/workouts';
 import type { PageServerLoad } from './$types';
 
-function first<T>(res: Promise<LcpResponse<T[]> | null>, count: number) {
+function first<T>(res: Promise<LoadedLcpResponse<T[]> | null>, count: number) {
 	return res.then((r) => r && { ...r, data: r.data.slice(0, count) });
 }
 

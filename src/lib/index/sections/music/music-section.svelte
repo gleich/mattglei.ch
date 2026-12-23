@@ -3,7 +3,7 @@
 	import ScrollRow from '$lib/index/scroll-row.svelte';
 	import Section from '$lib/index/section.svelte';
 	import type { AppleMusicPlaylistSummary, AppleMusicSong, CacheData } from '$lib/lcp/applemusic';
-	import type { LcpResponse } from '$lib/lcp/lcp.server';
+	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import { Error } from '@gleich/ui';
 	import Playlist from './playlist.svelte';
@@ -28,8 +28,10 @@
 		{ name: 'Deftones', url: 'https://www.deftones.com' }
 	];
 
-	const { music: response, loading }: { music?: LcpResponse<CacheData> | null; loading?: boolean } =
-		$props();
+	const {
+		music: response,
+		loading
+	}: { music?: LoadedLcpResponse<CacheData> | null; loading?: boolean } = $props();
 	let recentlyPlayed = $derived<AppleMusicSong[] | undefined>(response?.data.recently_played);
 	let playlists = $derived<AppleMusicPlaylistSummary[] | undefined>(
 		response?.data.playlist_summaries
@@ -56,7 +58,8 @@
 		sources: [
 			{ name: 'Apple Music', icon: AppleMusicIcon, url: 'https://www.apple.com/apple-music/' }
 		],
-		updated
+		updated,
+		loadSeconds: response?.loadSeconds
 	}}
 >
 	{#if loading}
