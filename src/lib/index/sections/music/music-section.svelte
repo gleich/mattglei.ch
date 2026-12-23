@@ -92,7 +92,7 @@
 			{/each}
 		</ScrollRow>
 
-		<ScrollRow title="Playlists" icon={PlaylistIcon}>
+		<ScrollRow title="Playlists" icon={PlaylistIcon} autoplay={false}>
 			{#each playlists as playlist (playlist.id)}
 				<Playlist {playlist} />
 			{/each}

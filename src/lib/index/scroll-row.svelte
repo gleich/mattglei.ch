@@ -5,8 +5,9 @@
 	const {
 		title,
 		icon: Icon,
+		autoplay = true,
 		children
-	}: { title: string; icon: Component; children: Snippet } = $props();
+	}: { title: string; icon: Component; autoplay?: boolean; children: Snippet } = $props();
 </script>
 
 <div class="scroll-row">
@@ -14,7 +15,7 @@
 		<span class="icon"><Icon /></span>
 		{title}
 	</h3>
-	<Carousel>
+	<Carousel {autoplay}>
 		{@render children()}
 	</Carousel>
 </div>
