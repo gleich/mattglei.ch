@@ -27,6 +27,13 @@ h6 {
 	font-weight: 800;
 }
 
+/* section names from @gleich/ui, any narrower and they run into the live badge */
+@media (min-width: 341px) {
+	section[id] > h2 {
+		font-size: 25px;
+	}
+}
+
 ol,
 ul {
 	padding-left: 5px;
