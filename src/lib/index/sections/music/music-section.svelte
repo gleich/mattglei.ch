@@ -65,7 +65,7 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="music" height={757.69} />
+		<SectionLoading name="music" height={766.09} />
 	{:else if recentlyPlayed && playlists}
 		<p>
 			I love a lot of different types of music ranging from electronic to jazz. A few of my favorite

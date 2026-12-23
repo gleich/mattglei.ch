@@ -11,6 +11,7 @@
 		title={`View "${song.track}" on Apple Music`}
 		target="_blank"
 		class="container"
+		style:--album-art={song.album_art_url ? `url('${song.album_art_url}')` : 'none'}
 	>
 		<div class="image">
 			{#if song.album_art_url}
@@ -26,9 +27,9 @@
 				<div class="no-album-art-container">No Album Art</div>
 			{/if}
 		</div>
-		<div class="info" style={song.album_art_url ? `--album-art: url('${song.album_art_url}')` : ''}>
-			<Scrolling><span class="track">{song.track}</span></Scrolling>
-			<Scrolling><span class="artist">{song.artist}</span></Scrolling>
+		<div class="info">
+			<Scrolling center={false}><p class="track">{song.track}</p></Scrolling>
+			<Scrolling center={false}><p class="artist">{song.artist}</p></Scrolling>
 		</div>
 	</a>
 </Card>
@@ -38,6 +39,9 @@
 		display: flex;
 		flex-direction: column;
 		text-decoration: none;
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 	}
 
 	.image {
@@ -49,6 +53,14 @@
 		border-bottom-left-radius: 0;
 		overflow: hidden;
 		position: relative;
+		mask-image: linear-gradient(
+			to top,
+			transparent,
+			rgba(0, 0, 0, 0.15) 4%,
+			rgba(0, 0, 0, 0.5) 9.5%,
+			rgba(0, 0, 0, 0.85) 15%,
+			black 20%
+		);
 	}
 
 	.no-album-art-container {
@@ -60,57 +72,47 @@
 		justify-content: center;
 		color: grey;
 		line-height: normal;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.info,
-	.track,
-	.artist {
-		font-size: 14.5px;
-		text-decoration: none;
-		color: var(--foreground);
-		text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 	}
 
 	.info {
-		padding: 5px 8px;
 		position: relative;
-		overflow: hidden;
-		isolation: isolate;
+		padding: 8px 2px;
+		color: white;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 	}
 
+	/* stretches the bottom 20% of the album art, the part that fades out, down behind the text */
 	.info::before {
 		content: '';
 		position: absolute;
-		inset: 0;
-		background-image: var(--album-art);
-		background-size: cover;
-		background-position: center;
-		filter: blur(15px);
-		transform: scale(1.5);
-		opacity: 0.7;
+		inset: 0 -10px -10px;
+		margin-top: -20%;
 		z-index: -1;
+		background: grey var(--album-art) bottom / 100% 500%;
+		filter: blur(8px) brightness(0.5) saturate(1.3);
+	}
+
+	/* Scrolling only indents text that overflows, which misaligns the track and artist */
+	.info :global(.marquee) {
+		padding-left: 0 !important;
+	}
+
+	.track,
+	.artist {
+		padding: 0 10px;
+		white-space: nowrap;
+	}
+
+	.track {
+		font-size: 15px;
+		font-weight: 650;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
 	}
 
 	.artist {
-		color: var(--foreground);
-		opacity: 0.65;
-		font-size: 13.5px;
-	}
-
-	@media (prefers-color-scheme: light) {
-		.info,
-		.track,
-		.artist {
-			text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
-		}
-
-		.info::before {
-			opacity: 0.35;
-		}
-
-		.artist {
-			opacity: 0.8;
-		}
+		font-size: 13px;
+		line-height: 1.3;
+		opacity: 0.85;
 	}
 </style>
