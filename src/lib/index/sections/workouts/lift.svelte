@@ -92,7 +92,7 @@
 		overflow-y: scroll;
 		overflow-x: hidden;
 		aspect-ratio: 440/240;
-		font-size: 15px;
+		font-size: 14.5px;
 	}
 
 	.exercise-name {
