@@ -15,7 +15,7 @@
 		<span class="icon"><Icon /></span>
 		{title}
 	</h3>
-	<Carousel {autoplay}>
+	<Carousel {autoplay} interval={8}>
 		{@render children()}
 	</Carousel>
 </div>
