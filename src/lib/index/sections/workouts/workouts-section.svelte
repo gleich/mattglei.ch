@@ -5,7 +5,7 @@
 	import { type Workout as LcpWorkout } from '$lib/lcp/workouts';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import ViewButton from '$lib/view-button.svelte';
-	import { Error, Link } from '@gleich/ui';
+	import { Error } from '@gleich/ui';
 	import LiveSection from '../../live-section.svelte';
 	import Workout from './workout.svelte';
 	import { resolve } from '$app/paths';
@@ -66,7 +66,9 @@
 			Hampshire hiking, biking, snowshoeing, and traveling with my family. Out of all of those
 			things I especially love cycling mainly through gravel cycling, road cycling, and mountain
 			biking. Recently I've been getting into lifting which has been a ton of fun. Below are 2 of my
-			most recent <Link href={stravaURL}>Strava</Link>/<Link href={hevyURL}>Hevy</Link>
+			most recent <a href={stravaURL} target="_blank">Strava</a>/<a href={hevyURL} target="_blank"
+				>Hevy</a
+			>
 			workouts:
 		</p>
 		<div class="workouts">

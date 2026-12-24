@@ -6,7 +6,7 @@
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import type { Game } from '$lib/lcp/steam';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
-	import { Error, Link } from '@gleich/ui';
+	import { Error } from '@gleich/ui';
 	import { onMount } from 'svelte';
 	import { source } from 'sveltekit-sse';
 	import { flip } from 'svelte/animate';
@@ -46,12 +46,13 @@
 	{:else if games}
 		<p>
 			To relax I like to occasionally play games with some of my friends. My favorite game of all
-			time is <Link href="https://www.firewatchgame.com">Firewatch</Link> (I've probably replayed it ~8
-			times over the years). I'm also a huge fan of games made by
-			<Link href="https://www.rockstargames.com/">Rockstar</Link>, particularly
-			<Link href="https://www.rockstargames.com/reddeadredemption2">Red Dead Redemption II</Link>.
-			Here are my recently played games from
-			<Link href="https://store.steampowered.com/about/">Steam</Link>:
+			time is <a href="https://www.firewatchgame.com" target="_blank">Firewatch</a> (I've probably
+			replayed it ~8 times over the years). I'm also a huge fan of games made by
+			<a href="https://www.rockstargames.com/" target="_blank">Rockstar</a>, particularly
+			<a href="https://www.rockstargames.com/reddeadredemption2" target="_blank"
+				>Red Dead Redemption II</a
+			>. Here are my recently played games from
+			<a href="https://store.steampowered.com/about/" target="_blank">Steam</a>:
 		</p>
 
 		<ScrollRow title="Recently Played Games" icon={GamepadIcon}>

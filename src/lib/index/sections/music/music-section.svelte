@@ -7,7 +7,7 @@
 	import type { AppleMusicPlaylistSummary, AppleMusicSong, CacheData } from '$lib/lcp/applemusic';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
-	import { Error, Link } from '@gleich/ui';
+	import { Error } from '@gleich/ui';
 	import Playlist from './playlist.svelte';
 	import Song from './song.svelte';
 	import { source } from 'sveltekit-sse';
@@ -75,7 +75,7 @@
 				{#if index + 1 === favArtists.length}
 					and
 				{/if}
-				<Link href={artist.url}>{artist.name}</Link>
+				<a href={artist.url} target="_blank">{artist.name}</a>
 			{/each}. Below is my recently played music as well as a collection of playlists that I've made
 			over the years.
 		</p>

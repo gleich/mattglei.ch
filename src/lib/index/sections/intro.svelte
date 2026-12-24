@@ -1,19 +1,18 @@
 <script>
 	import Resume from '$lib/resume.svelte';
-	import { Link } from '@gleich/ui';
 </script>
 
 <div class="container">
 	<p>Hey, I'm Matt Gleich</p>
 	<div>
 		I'm a 5th year (5 year program due to
-		<Link href="https://www.rit.edu/careerservices/students/co-op">RIT COOP</Link>
+		<a href="https://www.rit.edu/careerservices/students/co-op" target="_blank">RIT COOP</a>
 		program) computer science student at the
-		<Link href="https://rit.edu">Rochester Institute of Technology (RIT)</Link>. This website serves
-		as a portfolio showcasing my projects, work experience, and personal interests. I am passionate
-		about applying my technical skills to develop practical solutions while continually expanding my
-		expertise. If you'd like to discuss a project or explore potential opportunities, please contact
-		me at
+		<a href="https://rit.edu" target="_blank">Rochester Institute of Technology (RIT)</a>. This
+		website serves as a portfolio showcasing my projects, work experience, and personal interests. I
+		am passionate about applying my technical skills to develop practical solutions while
+		continually expanding my expertise. If you'd like to discuss a project or explore potential
+		opportunities, please contact me at
 		<a href="mailto:email@mattglei.ch">email@mattglei.ch</a>. Additional details about my
 		professional work are in my <Resume />.
 	</div>
