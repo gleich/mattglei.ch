@@ -29,7 +29,7 @@
 		<div class="header-info">
 			<h2>{response.playlist.name} Playlist</h2>
 			<div class="stats">
-				<p>Last updated <Since time={response.playlist.last_modified} /></p>
+				<p class="updated">Last updated <Since time={response.playlist.last_modified} /></p>
 				<p>
 					{response.playlist.track_count} songs - {renderDuration(
 						response.playlist.duration_in_millis / 1000
@@ -79,6 +79,11 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
+	}
+
+	.updated {
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
+		font-size: 13.5px;
 	}
 
 	.view-on-buttons {
