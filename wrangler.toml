@@ -5,3 +5,6 @@ compatibility_date = "2025-08-24"
 [assets]
 binding = "ASSETS"
 directory = ".svelte-kit/cloudflare"
+
+[placement]
+region = "aws:us-east-1"
