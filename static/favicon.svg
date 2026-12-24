@@ -12,6 +12,9 @@
 			}
 			.letter {
 				fill: #222325;
+				stroke: #222325;
+				stroke-width: 6;
+				stroke-linejoin: round;
 			}
 		}
 	</style>
