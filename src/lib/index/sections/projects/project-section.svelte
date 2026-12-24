@@ -62,7 +62,7 @@
 	}}
 >
 	{#if loading}
-		<SectionLoading name="projects" height={427} />
+		<SectionLoading name="projects" height={433} />
 	{:else if projects}
 		<p class="intro">
 			I love to build and explore everything from <Link href="https://github.com/gleich/pcbs"
@@ -76,7 +76,7 @@
 		</p>
 		<div class="projects">
 			{#each displayProjects as project (project.id)}
-				<Card>
+				<Card padding="0">
 					<a
 						class="project"
 						href={project.url}
@@ -85,10 +85,8 @@
 					>
 						<div class="top">
 							<div class="name">
-								<div class="github-icon">
-									<GithubIcon />
-								</div>
-								<p>{project.owner}/{project.name}</p>
+								<span class="github-icon"><GithubIcon /></span>
+								<p class="repo"><span class="owner">{project.owner}/</span>{project.name}</p>
 							</div>
 							{#if project.language}
 								<p class="language" style:--language-color={project.language_color}>
@@ -97,8 +95,10 @@
 								</p>
 							{/if}
 						</div>
-						<p class="description">{project.description}</p>
-						<p class="updated">Updated <Since time={project.updated_at} /></p>
+						<div class="info">
+							<p>{project.description}</p>
+							<p class="updated">Updated <Since time={project.updated_at} /></p>
+						</div>
 					</a>
 				</Card>
 			{/each}
@@ -119,55 +119,95 @@
 	}
 
 	.project {
-		text-decoration: inherit;
-		color: inherit;
 		display: flex;
-		align-items: center;
 		flex-direction: column;
-		justify-content: space-between;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.top {
 		display: flex;
-		width: 100%;
+		align-items: flex-start;
 		justify-content: space-between;
 		gap: 8px;
 	}
 
-	.name {
-		display: flex;
-		color: var(--green-foreground);
-		background-color: var(--green-background);
-		border: 1px solid var(--green-border);
-		padding: 1px 5px;
-		border-radius: var(--border-radius);
-		gap: 7px;
-	}
-
-	.github-icon {
-		width: 15px;
-		height: 15px;
-		padding-top: 1.5px;
-	}
-
-	.description {
-		align-self: center;
-		text-align: center;
-		margin-top: 8px;
-		margin-bottom: 5px;
-	}
-
+	.name,
 	.language {
 		display: flex;
 		align-items: center;
-		background-color: rgba(var(--language-color), 0.4);
-		padding: 0 5px;
-		border-radius: 2px;
+		border: 0 solid;
+		border-bottom-width: 1px;
+	}
+
+	.name {
+		gap: 7px;
+		min-width: 0;
+		padding: 6px 15px 7px;
+		color: var(--green-foreground);
+		background-color: var(--green-background);
+		border-color: var(--green-border);
+		border-right-width: 1px;
+		border-bottom-right-radius: var(--border-radius);
+		box-shadow: 0 1px 2px var(--box-shadow-color);
+		transition: background-color 0.15s var(--ease);
+	}
+
+	.project:hover .name,
+	.project:focus-visible .name {
+		background-color: color-mix(in srgb, var(--green-background), var(--green-border) 35%);
+	}
+
+	.project:focus-visible {
+		outline-offset: -2px;
+		border-radius: var(--border-radius);
+	}
+
+	.github-icon {
+		display: flex;
+		flex: none;
+		width: 15px;
+		height: 15px;
+	}
+
+	.repo {
+		overflow: hidden;
+		font-weight: 650;
+		letter-spacing: -0.01em;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.owner {
+		font-weight: 500;
+		opacity: 0.6;
+	}
+
+	.language {
+		flex: none;
 		gap: 5px;
+		padding: 5px 15px 6px 13px;
+		font-size: 14px;
+		background-color: rgba(var(--language-color), 0.4);
+		border-color: rgba(var(--language-color), 0.6);
+		border-left-width: 1px;
+		border-bottom-left-radius: var(--border-radius);
+	}
+
+	.info {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 4px;
+		padding: 10px 12px;
+		text-align: center;
 	}
 
 	.updated {
 		color: grey;
+		font-family: 'Geist Mono', 'Geist Mono Fallback', monospace;
 		font-size: 13.5px;
 	}
 
