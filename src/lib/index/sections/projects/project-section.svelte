@@ -187,7 +187,7 @@
 
 	.language {
 		flex: none;
-		gap: 5px;
+		gap: 7px;
 		padding: 5px 15px 6px 13px;
 		font-size: 14px;
 		background-color: rgba(var(--language-color), 0.4);

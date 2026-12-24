@@ -1,19 +1,33 @@
 <script lang="ts">
-	import { languageIcons } from './languages';
+	import { languageIcons, lightLanguageIcons } from './languages';
 
 	const { language }: { language: string } = $props();
 
-	const icon = $derived(languageIcons[language] ?? 'code');
+	const icon = $derived(languageIcons[language]);
 </script>
 
-<span style:mask-image="url('/languages/{icon}.svg')" aria-hidden="true"></span>
+<picture>
+	{#if lightLanguageIcons.has(icon)}
+		<source srcset="/languages/file_type_light_{icon}.svg" media="(prefers-color-scheme: light)" />
+	{/if}
+	<img src="/languages/{icon ? `file_type_${icon}` : 'default_file'}.svg" alt="" />
+</picture>
 
 <style>
-	span {
+	picture {
+		display: flex;
 		flex: none;
-		width: 15px;
-		height: 15px;
-		background-color: currentColor;
-		mask: no-repeat center / contain;
+	}
+
+	img {
+		width: 17px;
+		height: 17px;
+		filter: grayscale(1) brightness(0.5) contrast(2);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		img {
+			filter: grayscale(1) brightness(0.5) contrast(2) invert(1);
+		}
 	}
 </style>
