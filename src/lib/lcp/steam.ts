@@ -1,3 +1,17 @@
+export interface SteamCache {
+	devices: Device[];
+	recent_games: Game[];
+}
+
+export interface Device {
+	id: string;
+	cpu: string;
+	os: string;
+	gpu: string;
+	memory_gb: number;
+	storage_gb: number;
+}
+
 export interface Game {
 	name: string;
 	app_id: number;
@@ -5,6 +19,7 @@ export interface Game {
 	icon_url: string;
 	header_url: string;
 	header_blur_hash: string;
+	last_played_device_id: string;
 }
 
 export function libraryCoverURL(game: Game): string {

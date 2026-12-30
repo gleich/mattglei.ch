@@ -4,7 +4,7 @@
 	import ScrollRow from '$lib/index/scroll-row.svelte';
 	import LiveSection from '$lib/index/live-section.svelte';
 	import type { LcpResponse, LoadedLcpResponse } from '$lib/lcp/lcp.server';
-	import type { Game } from '$lib/lcp/steam';
+	import type { Game, SteamCache } from '$lib/lcp/steam';
 	import SectionLoading from '$lib/loading/section-loading.svelte';
 	import { Error } from '@gleich/ui';
 	import { onMount } from 'svelte';
@@ -16,17 +16,17 @@
 	const {
 		games: response,
 		loading
-	}: { games?: LoadedLcpResponse<Game[]> | null; loading?: boolean } = $props();
-	let games = $derived<Game[] | undefined>(response?.data);
+	}: { games?: LoadedLcpResponse<SteamCache> | null; loading?: boolean } = $props();
+	let games = $derived<Game[] | undefined>(response?.data.recent_games);
 	let updated = $derived<Date | undefined>(response?.updated);
 
 	onMount(() => {
 		const stream = source('https://lcp.mattglei.ch/steam/stream')
 			.select('message')
-			.json<LcpResponse<Game[]>>();
+			.json<LcpResponse<SteamCache>>();
 		return stream.subscribe((streamedResponse) => {
 			if (streamedResponse) {
-				games = streamedResponse.data;
+				games = streamedResponse.data.recent_games;
 				updated = streamedResponse.updated;
 			}
 		});
