@@ -16,6 +16,8 @@
 		loading
 	}: { projects?: LoadedLcpResponse<Repository[]> | null; loading?: boolean } = $props();
 
+	const currentYear = new Date().getFullYear();
+
 	let projects = $derived<Repository[] | undefined>(response?.data);
 	let updated = $derived<Date | undefined>(response?.updated);
 
@@ -65,15 +67,12 @@
 		<SectionLoading name="projects" height={433} />
 	{:else if projects}
 		<p class="intro">
-			I love to build and explore everything from <a
-				href="https://github.com/gleich/pcbs"
-				target="_blank">PCBs</a
-			>
-			to <a href="https://github.com/gleich/lcp" target="_blank">REST APIs</a>. Recently I've really
-			been enjoying working with
-			<a href="https://svelte.dev" target="_blank">Svelte/SvelteKit</a>
-			and the <a href="https://go.dev" target="_blank">Go Programming Language</a>. Here are a few
-			of my top projects that are open-source from my GitHub:
+			For {currentYear - 2018} years I've been programming for fun, and for {currentYear - 2020} years
+			professionally. I've explored all kinds of tech, from low-level embedded systems like an
+			<a href="https://github.com/gleich/is31fl3731" target="_blank">LED matrix display driver</a>
+			I wrote in Rust for a high school final project, to higher-level cloud systems like
+			<a href="/writing/lcp">lcp</a> I wrote in Go. Here's some of the personal and professional open-source
+			work I'm proudest of:
 		</p>
 		<div class="projects">
 			{#each displayProjects as project (project.id)}
