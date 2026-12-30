@@ -48,20 +48,24 @@ export function nameFromType(sport_type: string): string {
 	}
 }
 
+export interface WorkoutMap {
+	url: string;
+	blurhash: string;
+}
+
 export interface Workout {
 	platform: string;
 	name: string;
 	sport_type: string;
 	start_date: Date;
-	timezone: string;
-	map_blur_image?: string;
+	dark_mode_map?: WorkoutMap;
+	light_mode_map?: WorkoutMap;
 	has_map: boolean;
-	map_image_url?: string;
 	total_elevation_gain: number;
 	moving_time: number;
 	distance: number;
 	average_heartrate?: number;
-	id: number;
+	id: string;
 	heartrate_data: number[];
 	calories?: number;
 	hevy_exercises?: HevyExercise[];

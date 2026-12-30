@@ -1,19 +1,17 @@
 <script lang="ts">
 	import type { Workout } from '$lib/lcp/workouts';
 	import { Image } from '@gleich/ui';
+	import { MediaQuery } from 'svelte/reactivity';
 
 	const { workout }: { workout: Workout } = $props();
+
+	const darkMode = new MediaQuery('(prefers-color-scheme: dark)', true);
+	const map = $derived(darkMode.current ? workout.dark_mode_map : workout.light_mode_map);
 </script>
 
 <div class="map-wrapper">
-	{#if workout.map_image_url}
-		<Image
-			src={workout.map_image_url}
-			alt="Mapbox Map"
-			placeholder={workout.map_blur_image}
-			height={504}
-			width={924}
-		/>
+	{#if map}
+		<Image src={map.url} alt="Mapbox Map" placeholder={map.blurhash} height={504} width={924} />
 	{/if}
 	{#if workout.location}
 		<p class="location">{workout.location}</p>

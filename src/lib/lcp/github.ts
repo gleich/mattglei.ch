@@ -5,7 +5,6 @@ export interface Repository {
 	language_color: string;
 	description: string;
 	updated_at: Date;
-	stargazers: number;
 	id: string;
 	url: string;
 }
